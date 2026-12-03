@@ -1,0 +1,46 @@
+name: Paired emergency alert study
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/wss-alert-study]
+    paths:
+      - .github/workflows/alert-policy-study.yml
+      - utils/compare-alert-policies.py
+      - utils/run-worker-alert-experiment.py
+      - scratch/**
+      - lorawan/**
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build ns-3.48 with the repository's LoRaWAN module
+        run: |
+          curl --fail --location --retry 2 -o ns-3.48.tar.bz2 https://www.nsnam.org/release/ns-3.48.tar.bz2
+          mkdir ns-3.48
+          tar -xf ns-3.48.tar.bz2 --strip-components=1 -C ns-3.48
+          cp -R lorawan ns-3.48/src/
+          cp scratch/* ns-3.48/scratch/
+          cp -R utils/. ns-3.48/utils/
+          cd ns-3.48
+          test "$(cat VERSION)" = 3.48
+          ./ns3 configure --build-profile=default --enable-modules=lorawan
+          ./ns3 build industrial-worker-safety -j 4
+      - name: Run matched policy trials
+        working-directory: ns-3.48
+        run: python3 utils/compare-alert-policies.py --run --output results/wss-policy
+      - name: Save per-trial logs and study results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wss-policy-study
+          path: ns-3.48/results/wss-policy
+          if-no-files-found: ignore
+          retention-days: 14
