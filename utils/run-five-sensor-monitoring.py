@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def verify_config(config, settings):
     """Match by parameter semantics, not Python's default-value types."""
-    integer_fields = {'devices', 'payloadBytes', 'sf', 'RngSeed', 'RngRun', 'reportBytes', 'samplesPerDevice', 'windowSize', 'invalidSensor'}
+    integer_fields = {'devices', 'payloadBytes', 'sf', 'RngSeed', 'RngRun', 'reportBytes',
+                      'samplesPerDevice', 'windowSize', 'invalidSensor', 'timeWindow', 'maxMissing'}
     for key, expected in settings.items():
         actual = config[{'RngSeed': 'seed', 'RngRun': 'run'}.get(key, key)]
         if key in integer_fields:
@@ -61,6 +62,13 @@ def analyze(path):
     config,summary=configs[0],summaries[0]
     devices=int(config['devices']);count=int(config['samplesPerDevice']);window=int(config['windowSize'])
     period=float(config['period']);n=devices*count
+    aligned = bool(int(config.get('timeWindow', 0)))
+    max_missing = int(config.get('maxMissing', 0))
+    max_age = float(config.get('maxSampleAge', 2))
+    if not (0 <= max_missing < window and math.isfinite(max_age) and max_age > 0):
+        raise ValueError('Invalid aligned window settings')
+    service_ns = round(float(config['edgeProcessingMs']) * 1_000_000)
+    available_ns = 0
     if abs(float(config['measurementEnd'])-(1+(count-1)*period))>1e-8:
         raise ValueError('Wrong freshness measurement interval')
     if config.get('payloadEncoding')!='worker_sensor_v1' or int(config['payloadBytes'])!=22:
@@ -76,7 +84,10 @@ def analyze(path):
             if uid in records:raise ValueError('Duplicate generation')
             records[uid]=dict(uid=uid,worker=int(d['worker']),sequence=int(d['sequence']),
                               **{k:None for k in ordered},window_ready=False,window_count=None,
-                              window_span_seconds=None,window_missing_samples=None,phy_failures=[],encoded=None,decoded=None,validity=None)
+                              window_span_seconds=None,window_missing_samples=None,
+                              window_missing_sequences=None,window_newest_generated=None,
+                              window_newest_age_at_edge_start=None,
+                              phy_failures=[],encoded=None,decoded=None,validity=None)
         if uid not in records:raise ValueError('Event without sensor generation')
         row=records[uid]
         if not math.isfinite(t) or int(d['worker'])!=row['worker']:raise ValueError('Invalid event identity/time')
@@ -111,17 +122,35 @@ def analyze(path):
             if row['gateway_rx'] is None or abs(t-row['gateway_rx'])>1e-9 or row['window_count'] is not None:
                 raise ValueError('Invalid received-window event')
             if row['decoded'] is None:raise ValueError('Window updated before sensor decoding')
-            h=history.setdefault(row['worker'],deque(maxlen=window))
-            if row['decoded']['validity']==31:h.append(uid)
+            h=history.setdefault(row['worker'],deque(maxlen=None if aligned else window))
+            if row['decoded']['validity']==31:
+                h.append(uid)
+                if aligned:
+                    ordered_uids = sorted(h, key=lambda x: records[x]['sequence'])
+                    newest = records[ordered_uids[-1]]['sequence']
+                    h.clear()
+                    h.extend(x for x in ordered_uids if newest - records[x]['sequence'] < window)
             seq=[records[x]['sequence'] for x in h];gen=[records[x]['generated'] for x in h]
             missing=max(seq)-min(seq)+1-len(h) if h else 0
             ready=len(h)==window and row['decoded']['validity']==31
+            start_ns = max(round(t * 1_000_000_000), available_ns)
+            if aligned and seq and max(seq) + 1 >= window:
+                newest = max(seq)
+                empty = sorted(set(range(newest - window + 1, newest + 1)) - set(seq))
+                row['window_missing_sequences'] = empty
+                newest_ns = round(max(gen) * 1_000_000_000)
+                ready = (row['decoded']['validity'] == 31 and uid in h
+                         and len(empty) <= max_missing
+                         and (start_ns - newest_ns) / 1_000_000_000 <= max_age)
+            if ready:
+                available_ns = start_ns + service_ns
             if (int(d['count'])!=len(h) or int(d['ready'])!=int(ready)
                 or int(d['missingWithinSpan'])!=missing
                 or abs(float(d['firstGenerated'])-(min(gen) if gen else 0))>1e-8
                 or abs(float(d['lastGenerated'])-(max(gen) if gen else 0))>1e-8):
                 raise ValueError('Received-window reconstruction mismatch')
-            row.update(window_ready=ready,window_count=len(h),window_span_seconds=max(gen)-min(gen) if gen else 0,window_missing_samples=missing)
+            row.update(window_ready=ready,window_count=len(h),window_span_seconds=max(gen)-min(gen) if gen else 0,
+                       window_missing_samples=missing,window_newest_generated=max(gen) if gen else None)
         elif event=='PHY_FAILURE':
             reasons[d['reason']]+=1;row['phy_failures'].append(d['reason'])
     if len(records)!=n:raise ValueError('Missing generated samples')
@@ -145,7 +174,11 @@ def analyze(path):
         if row['edge_done'] is not None:
             expected=float(config['edgeProcessingMs'])/1000 if row['window_ready'] else 0
             if abs(row['edge_done']-row['edge_start']-expected)>2e-9:raise ValueError('Wrong inference service duration')
-            if row['window_ready']:jobs.append((row['edge_start'],row['edge_done']))
+            if row['window_ready']:
+                jobs.append((row['edge_start'],row['edge_done']))
+                row['window_newest_age_at_edge_start'] = row['edge_start'] - row['window_newest_generated']
+                if aligned and row['window_newest_age_at_edge_start'] > max_age + 1e-9:
+                    raise ValueError('Stale input at edge service start')
         for key,(before,after) in components.items():row[key+'_seconds']=row[after]-row[before] if row[after] is not None else None
         row['total_seconds']=row['monitor_rx']-row['generated'] if row['monitor_rx'] is not None else None
         row['phy_failures']='|'.join(row['phy_failures'])
@@ -156,6 +189,8 @@ def analyze(path):
         end_previous=end
     rows=sorted(records.values(),key=lambda r:(r['worker'],r['sequence']))
     received=[r for r in rows if r['monitor_rx'] is not None];delays=sorted(r['total_seconds'] for r in received)
+    input_ages = [r['window_newest_age_at_edge_start'] for r in rows
+                  if r['window_newest_age_at_edge_start'] is not None]
     gw=sum(r['gateway_rx'] is not None for r in rows);tx=sum(r['first_tx'] is not None for r in rows)
     ontime=sum(t<=float(config['deadline']) for t in delays)
     for key,expected in [('generated',n),('transmissions',tx),('gatewayReceived',gw),('monitorReceived',len(received)),('onTime',ontime)]:
@@ -173,6 +208,9 @@ def analyze(path):
                  monitor_received=len(received),monitor_delivery_percent=100*len(received)/n,
                  on_time_monitor_received=ontime,deadline_delivery_percent=100*ontime/n,
                  inference_timing_jobs=len(jobs),window_size=window,
+                 window_policy='sequence_slots' if aligned else 'last_received',
+                 window_ready_percent_of_generated=100 * sum(r['window_ready'] for r in rows) / n,
+                 mean_newest_sample_age_at_edge_start_seconds=statistics.mean(input_ages) if input_ages else None,
                  window_ready_devices=sum(f['first_window_ready_seconds_since_start'] is not None for f in freshness),
                  nominal_period_seconds=period,modeled_band_recovery_seconds=float(config['modeledBandRecovery']),
                  nominal_period_below_modeled_band_recovery=period<float(config['modeledBandRecovery']),
@@ -199,8 +237,14 @@ def main():
     for flag, default in [('distance',10), ('spread',0), ('deadline',5), ('processing-ms',0), ('period',2)]:
         p.add_argument('--'+flag, type=float, default=default)
     p.add_argument('--run', action='store_true')
+    p.add_argument('--time-window', action='store_true', help='Use sequence-aligned sampling slots')
+    p.add_argument('--max-missing', type=int, default=0, help='Maximum empty aligned slots')
+    p.add_argument('--max-sample-age', type=float, default=2, help='Newest sample age limit at service start (s)')
     p.add_argument('--output', type=Path)
     a = p.parse_args()
+    if (not 0 <= a.max_missing < a.window_size or (a.max_missing and not a.time_window)
+        or not math.isfinite(a.max_sample_age) or a.max_sample_age <= 0):
+        p.error('Require max-missing < window-size, positive age, and --time-window for gaps')
     if not (1<=a.devices<=200 and a.payload==22 and 7<=a.sf<=12 and 1<=a.seed<=2**32-1 and 1<=a.run_index<=2**64-1 and 1<=a.report_bytes<=1400 and 2<=a.samples<=1000 and 1<=a.window_size<=1000 and a.devices*a.samples<=20000 and -1<=a.invalid_sensor<=4):
         p.error('Invalid device count, payload, SF, seed or run index')
     if not all(math.isfinite(x) for x in [a.distance,a.spread,a.deadline,a.processing_ms,a.period]) or not (1<=a.distance<=100 and 0<=a.spread<=30 and 0<a.deadline<=60 and 0<=a.processing_ms<=1000 and .1<=a.period<=3600 and a.spread<=a.period):
@@ -208,15 +252,16 @@ def main():
     settings = dict(devices=a.devices,payloadBytes=a.payload,sf=a.sf,distance=a.distance,
                     spread=a.spread,deadline=a.deadline,RngSeed=a.seed,RngRun=a.run_index,
                     edgeProcessingMs=a.processing_ms,reportBytes=a.report_bytes,
-                    samplesPerDevice=a.samples,period=a.period,windowSize=a.window_size,invalidSensor=a.invalid_sensor)
-    binary = ROOT/f'build/scratch/ns{(ROOT/"VERSION").read_text().strip()}-worker-five-sensor-monitoring-default'
-    command = [str(binary)] + [f'--{k}={v}' for k,v in settings.items()]
+                    samplesPerDevice=a.samples,period=a.period,windowSize=a.window_size,invalidSensor=a.invalid_sensor,
+                    timeWindow=int(a.time_window),maxMissing=a.max_missing,maxSampleAge=a.max_sample_age)
     if not a.run:
         print('PREVIEW ONLY: no simulation executed; no output created.')
         print(json.dumps(settings, indent=2))
         return 0
     if a.output is None:
         p.error('--run requires --output with a NEW directory')
+    binary = ROOT/f'build/scratch/ns{(ROOT/"VERSION").read_text().strip()}-worker-five-sensor-monitoring-default'
+    command = [str(binary)] + [f'--{k}={v}' for k,v in settings.items()]
     source = ROOT/'scratch/worker-five-sensor-monitoring.cc'
     sources = [source, ROOT/'scratch/worker-edge-queue.h', ROOT/'scratch/worker-sensor-packet.h']
     for sub in ['model','helper']:

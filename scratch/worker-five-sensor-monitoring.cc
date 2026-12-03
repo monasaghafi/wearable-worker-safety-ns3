@@ -9,6 +9,7 @@
 #include "ns3/network-module.h"
 #include "ns3/point-to-point-module.h"
 
+#include <algorithm>
 #include <cmath>
 #include <deque>
 #include <iomanip>
@@ -44,6 +45,9 @@ uint32_t reportBytes = 16;
 Ptr<NetDevice> resultLink;
 std::map<uint64_t, uint64_t> reportSources;
 uint32_t windowSize = 50;
+bool timeWindow = false;
+uint32_t maxMissing = 0;
+double maxSampleAge = 2.0;
 int invalidSensor = -1;
 std::vector<std::deque<uint64_t>> histories;
 
@@ -216,7 +220,18 @@ ReceiveAtEdge(Ptr<NetDevice> device,
         if (decoded.validity == 0x1f)
         {
             history.push_back(uid);
-            if (history.size() > windowSize)
+            if (timeWindow)
+            {
+                std::sort(history.begin(), history.end(), [](uint64_t left, uint64_t right) {
+                    return samples.at(left).sequence < samples.at(right).sequence;
+                });
+                const auto newest = samples.at(history.back()).sequence;
+                while (newest - samples.at(history.front()).sequence >= windowSize)
+                {
+                    history.pop_front();
+                }
+            }
+            else if (history.size() > windowSize)
             {
                 history.pop_front();
             }
@@ -235,6 +250,16 @@ ReceiveAtEdge(Ptr<NetDevice> device,
         }
         const uint32_t sequenceSpan = history.empty() ? 0 : maxSequence - minSequence + 1;
         it->second.windowReady = decoded.validity == 0x1f && history.size() == windowSize;
+        if (timeWindow)
+        {
+            const auto start = NanoSeconds(
+                edgeQueue.ProjectedStart(Simulator::Now().GetNanoSeconds()));
+            it->second.windowReady =
+                decoded.validity == 0x1f && maxSequence + 1 >= windowSize &&
+                maxSequence - it->second.sequence < windowSize &&
+                history.size() >= windowSize - maxMissing &&
+                (start - lastGeneration).GetSeconds() <= maxSampleAge;
+        }
         std::cout << "WINDOW_STATE,time=" << Simulator::Now().GetSeconds() << ",uid=" << uid
                   << ",worker=" << it->second.worker << ",sequence=" << it->second.sequence
                   << ",count=" << history.size() << ",ready=" << it->second.windowReady
@@ -324,7 +349,13 @@ main(int argc, char* argv[])
                  "Last received readings needed for an inference timing job",
                  windowSize);
     cmd.AddValue("invalidSensor", "Test-only invalid sensor index (-1 none; 0-4)", invalidSensor);
+    cmd.AddValue("timeWindow", "Align the window to nominal sample sequence slots", timeWindow);
+    cmd.AddValue("maxMissing", "Maximum empty slots in an aligned window", maxMissing);
+    cmd.AddValue("maxSampleAge", "Maximum newest-sample age at edge service start (s)", maxSampleAge);
     cmd.Parse(argc, argv);
+    NS_ABORT_MSG_IF(maxMissing >= windowSize || !std::isfinite(maxSampleAge) || maxSampleAge <= 0 ||
+                        (!timeWindow && maxMissing != 0),
+                    "Require maxMissing < windowSize, positive age, and aligned mode for gaps");
     NS_ABORT_MSG_IF(payloadBytes != WorkerSensorPacket::SIZE || invalidSensor < -1 ||
                         invalidSensor > 4,
                     "Require exactly 22 sensor bytes and invalidSensor -1 through 4");
@@ -448,13 +479,17 @@ main(int argc, char* argv[])
               << ",observationEnd=" << observationEnd << ",edgeProcessingMs=" << processingMs
               << ",reportBytes=" << reportBytes << ",samplesPerDevice=" << samplesPerDevice
               << ",period=" << periodSeconds << ",windowSize=" << windowSize
+              << ",timeWindow=" << timeWindow << ",maxMissing=" << maxMissing
+              << ",maxSampleAge=" << maxSampleAge
               << ",invalidSensor=" << invalidSensor
               << ",measurementEnd=" << 1 + (samplesPerDevice - 1) * periodSeconds
               << ",modeledBandRecovery=" << recovery.GetSeconds()
               << ",backhaulDelay=0.002,backgroundPackets=0,geometry=equal_distance_ring"
               << ",inferenceModel=constant_service_time,edgeQueue=single_FIFO"
               << ",transport=raw_point_to_point_no_IP,actualBiLSTM=0"
-              << ",aggregation=last_received_window_no_imputation,networkServerControlPlane=not_"
+              << ",aggregation="
+              << (timeWindow ? "sequence_slots_no_imputation" : "last_received_window_no_imputation")
+              << ",networkServerControlPlane=not_"
                  "modeled,ADR=0,payloadEncoding=worker_sensor_v1,gasType=CO,coScale=10\n";
     std::cout << "SENSOR_CONFIG,invalidSensor=" << invalidSensor
               << ",source=illustrative_synthetic,features=5\n";

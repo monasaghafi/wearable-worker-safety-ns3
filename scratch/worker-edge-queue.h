@@ -22,6 +22,16 @@ class WorkerEdgeQueue
     }
 
     /**
+     * Predict when a newly arriving job would start without reserving service.
+     * @param arrivalNs Arrival time in nanoseconds.
+     * @return Projected start time in nanoseconds.
+     */
+    int64_t ProjectedStart(int64_t arrivalNs) const
+    {
+        return std::max(arrivalNs, m_available);
+    }
+
+    /**
      * Reserve service for a job; arrivals must be supplied in chronological order.
      * @param arrivalNs Arrival time in nanoseconds.
      * @return Start and finish times in nanoseconds.
@@ -32,7 +42,7 @@ class WorkerEdgeQueue
         {
             throw std::invalid_argument("Non-chronological or negative arrival");
         }
-        const int64_t start = std::max(arrivalNs, m_available);
+        const int64_t start = ProjectedStart(arrivalNs);
         if (m_service > std::numeric_limits<int64_t>::max() - start)
         {
             throw std::overflow_error("Edge service time overflow");

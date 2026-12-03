@@ -11,22 +11,30 @@ spec=importlib.util.spec_from_file_location('five',SCRIPT)
 five=importlib.util.module_from_spec(spec);spec.loader.exec_module(five)
 
 
-def log_text(valid=True):
+def log_text(valid=True, *, aligned_age=None):
     flags=31 if valid else 23
     lines=['FIVE_SENSOR_CONFIG,devices=1,samplesPerDevice=3,windowSize=2,period=10,spread=0,deadline=5,edgeProcessingMs=50,actualBiLSTM=0,measurementEnd=21,modeledBandRecovery=6.6816,payloadBytes=22,payloadEncoding=worker_sensor_v1']
+    if aligned_age is not None:
+        lines[0] += f',timeWindow=1,maxMissing=1,maxSampleAge={aligned_age}'
     for seq in range(3):
         g=1+10*seq;rx=g+.05;count=min(seq+1,2) if valid else 0;ready=count==2
         values=f'generatedMs={g*1000},validity={flags},applicationBytes=22,temperatureC=25.34,humidityPct=45.67,coPpm=25.3,spo2Pct={97.5 if valid else "NA"},heartBpm=72.3'
         lines.append(f'GENERATED,time={g},uid={seq},worker=0,sequence={seq}')
         lines.append(f'SENSOR_ENCODED,time={g},uid={seq},worker=0,sequence={seq},{values}')
-        lines.extend([f'SUBMIT,time={g},uid={seq},worker=0',f'MAC_TX,time={g},uid={seq},worker=0',f'GATEWAY_RX,time={rx},uid={seq},worker=0'])
+        lines.extend([f'SUBMIT,time={g},uid={seq},worker=0',f'MAC_TX,time={g},uid={seq},worker=0'])
+        if aligned_age is not None:
+            if seq == 1:  # Transmitted, but never received at the gateway.
+                continue
+            count, ready = 1, seq == 2 and aligned_age >= .05
+        lines.append(f'GATEWAY_RX,time={rx},uid={seq},worker=0')
         lines.append(f'SENSOR_DECODED,time={rx},uid={seq},worker=0,sequence={seq},{values}')
-        first=(g if seq==0 else g-10) if valid else 0;last=g if valid else 0
+        first=(g if seq==0 or aligned_age is not None else g-10) if valid else 0;last=g if valid else 0
         lines.append(f'WINDOW_STATE,time={rx},uid={seq},worker=0,count={count},ready={int(ready)},firstGenerated={first},lastGenerated={last},missingWithinSpan=0')
         end=rx+(.05 if ready else 0)
         for event,t in [('EDGE_START',rx),('EDGE_DONE',end),('RESULT_SUBMIT',end),('MONITOR_RX',end+.002)]:
             lines.append(f'{event},time={t},uid={seq},worker=0')
-    lines.append('FIVE_SENSOR_RESULT,generated=3,transmissions=3,gatewayReceived=3,monitorReceived=3,onTime=3')
+    delivered = 3 if aligned_age is None else 2
+    lines.append(f'FIVE_SENSOR_RESULT,generated=3,transmissions=3,gatewayReceived={delivered},monitorReceived={delivered},onTime={delivered}')
     return '\n'.join(lines)
 
 
@@ -37,6 +45,20 @@ def analyze(text):
 
 
 class FiveSensorTests(unittest.TestCase):
+    def test_aligned_window_keeps_missing_slot_and_accepts_fresh_input(self):
+        _, metrics, rows = analyze(log_text(aligned_age=.05))
+        self.assertFalse(rows[0]['window_ready'])
+        self.assertEqual(rows[2]['window_missing_sequences'], [1])
+        self.assertTrue(rows[2]['window_ready'])
+        self.assertEqual(metrics['inference_timing_jobs'], 1)
+        self.assertAlmostEqual(metrics['mean_newest_sample_age_at_edge_start_seconds'], .05)
+
+    def test_aligned_window_skips_stale_input_without_losing_monitor_report(self):
+        _, metrics, rows = analyze(log_text(aligned_age=.04))
+        self.assertFalse(rows[2]['window_ready'])
+        self.assertEqual(metrics['inference_timing_jobs'], 0)
+        self.assertEqual(metrics['monitor_received'], 2)
+
     def test_all_fields_match_at_gateway(self):
         _,metrics,rows=analyze(log_text())
         self.assertEqual(metrics['payload_matches_verified'],3)
