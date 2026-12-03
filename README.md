@@ -24,6 +24,8 @@ python3 utils/run-five-sensor-monitoring.py --help
 
 Choose an unused output directory when running experiments. Saved results, build outputs, and local environment files are not included in this repository.
 
+See the [WSS architecture and experiment protocol](docs/wss-architecture-and-results.md) for the sensor data path, emergency network policy, poster tables, and archive verification command.
+
 ## Attribution
 
 Research project author: Mona Saghafi Binabaj. The ns-3 framework and bundled LoRaWAN module are third-party open-source projects, with authors and licenses documented in their own source files and license notices.
