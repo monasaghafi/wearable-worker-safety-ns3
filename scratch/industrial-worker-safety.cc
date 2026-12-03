@@ -155,6 +155,7 @@ struct WorkerAlertPolicyConfig
     bool deadlineAware;    //!< Cap jitter using remaining deadline budget.
     bool eligibilityAware; //!< Query the current local MAC wait estimate.
     bool jitterEnabled;    //!< Enable randomization inside the available interval.
+    double eligibilityWeight; //!< Fraction of local wait used by the application.
 };
 
 /** Generate an alert and decide its submission time from local state at that moment. */
@@ -182,7 +183,8 @@ GenerateScheduledWorkerAlert(Ptr<LorawanMac> mac,
                                                   draw,
                                                   config.deadlineAware,
                                                   config.eligibilityAware,
-                                                  config.jitterEnabled);
+                                                  config.jitterEnabled,
+                                                  config.eligibilityWeight);
     ScheduleGeneratedWorkerAlert(mac, packet, worker, Seconds(decision.offset));
     std::cout << "POLICY_DECISION,uid=" << packet->GetUid()
               << ",time=" << Simulator::Now().GetSeconds()
@@ -190,6 +192,7 @@ GenerateScheduledWorkerAlert(Ptr<LorawanMac> mac,
               << ",spreadWindow=" << decision.spreadWindow << ",offset=" << decision.offset
               << ",uniformDraw=" << draw << ",deadline=" << config.deadline
               << ",reserve=" << config.reserve
+              << ",eligibilityWeight=" << config.eligibilityWeight
               << ",deadlineInfeasible=" << decision.deadlineInfeasible;
     LogAlertMetadata(packet);
     std::cout << std::endl;
@@ -281,6 +284,7 @@ main(int argc, char* argv[])
     bool deadlineAware = true;
     bool eligibilityAware = true;
     bool jitterEnabled = true;
+    double eligibilityWeight = 1.0;
     bool emergencyPriority = false;
     bool normalBudgetGuard = false;
     double normalBlockBudget = 5.0;
@@ -309,6 +313,7 @@ main(int argc, char* argv[])
                  "Use current local MAC wait in the slack policy",
                  eligibilityAware);
     cmd.AddValue("jitterEnabled", "Enable jitter in the slack policy", jitterEnabled);
+    cmd.AddValue("eligibilityWeight", "Fraction of MAC wait used for application offset", eligibilityWeight);
     cmd.AddValue("emergencyPriority",
                  "Hold local ordinary traffic until the generated alert's deadline",
                  emergencyPriority);
@@ -319,6 +324,8 @@ main(int argc, char* argv[])
                  "Maximum ordinary airtime/duty-cycle interval in seconds",
                  normalBlockBudget);
     cmd.Parse(argc, argv);
+    NS_ABORT_MSG_IF(!std::isfinite(eligibilityWeight) || eligibilityWeight < 0 || eligibilityWeight > 1,
+                    "eligibilityWeight must be in [0,1]");
     NS_ABORT_MSG_IF(!std::isfinite(normalBlockBudget) || normalBlockBudget < 0,
                     "normalBlockBudget must be finite and non-negative");
     workerEmergencyDeadline = emergencyDeadline;
@@ -341,6 +348,7 @@ main(int argc, char* argv[])
               << ",emergencyDeadline=" << emergencyDeadline
               << ",deliveryReserve=" << deliveryReserve << ",deadlineAware=" << deadlineAware
               << ",eligibilityAware=" << eligibilityAware << ",jitterEnabled=" << jitterEnabled
+              << ",eligibilityWeight=" << eligibilityWeight
               << ",emergencyPriority=" << emergencyPriority
               << ",normalBudgetGuard=" << normalBudgetGuard
               << ",normalBlockBudget=" << normalBlockBudget << std::endl;
@@ -705,7 +713,8 @@ for (auto gateway = gateways.Begin();
                                            deliveryReserve,
                                            deadlineAware,
                                            eligibilityAware,
-                                           jitterEnabled};
+                                           jitterEnabled,
+                                           eligibilityWeight};
             Simulator::Schedule(Seconds(1200.0),
                                 &GenerateScheduledWorkerAlert,
                                 dev->GetMac(),

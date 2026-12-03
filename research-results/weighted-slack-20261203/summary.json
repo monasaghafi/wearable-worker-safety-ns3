@@ -1,0 +1,165 @@
+{
+  "status": "complete",
+  "simulations": 380,
+  "validation_summary": [
+    {
+      "period": 600,
+      "method": "fixed",
+      "parameter": 4.5,
+      "n": 30,
+      "mean_ontime": 91.33333333333333,
+      "sd_ontime": 7.7607915226136095,
+      "mean_pdr": 92.5,
+      "mean_normal_delivery": 99.94444444444444
+    },
+    {
+      "period": 600,
+      "method": "weighted",
+      "parameter": 0,
+      "n": 30,
+      "mean_ontime": 91.33333333333333,
+      "sd_ontime": 7.7607915226136095,
+      "mean_pdr": 92.5,
+      "mean_normal_delivery": 99.94444444444444
+    },
+    {
+      "period": 600,
+      "method": "weighted",
+      "parameter": 1,
+      "n": 30,
+      "mean_ontime": 91.66666666666667,
+      "sd_ontime": 7.914775938769179,
+      "mean_pdr": 92.83333333333333,
+      "mean_normal_delivery": 99.94444444444444
+    },
+    {
+      "period": 60,
+      "method": "fixed",
+      "parameter": 4.5,
+      "n": 30,
+      "mean_ontime": 71.66666666666667,
+      "sd_ontime": 12.410599844719316,
+      "mean_pdr": 80.33333333333333,
+      "mean_normal_delivery": 98.62777777777778
+    },
+    {
+      "period": 60,
+      "method": "weighted",
+      "parameter": 0,
+      "n": 30,
+      "mean_ontime": 71.66666666666667,
+      "sd_ontime": 12.410599844719316,
+      "mean_pdr": 80.33333333333333,
+      "mean_normal_delivery": 98.62777777777778
+    },
+    {
+      "period": 60,
+      "method": "weighted",
+      "parameter": 1,
+      "n": 30,
+      "mean_ontime": 70.33333333333333,
+      "sd_ontime": 12.860882506677942,
+      "mean_pdr": 79.83333333333333,
+      "mean_normal_delivery": 98.62222222222222
+    }
+  ],
+  "weighted_minus_tuned_fixed": [
+    {
+      "period": 600,
+      "paired_runs": 30,
+      "mean_difference_pp": 0.0,
+      "exploratory_95_percent_bootstrap_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "period": 60,
+      "paired_runs": 30,
+      "mean_difference_pp": 0.0,
+      "exploratory_95_percent_bootstrap_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "binary_sha256": "c10f97e72d137f3877b12d3a723637bdb4f368f39126b0a0c5aa15ec7dc27df4",
+  "study_source_sha256": "7409a9506a5efb1d191ea6c93324f15110c3b3a7bf4ce2359a61ee62a9d1292f",
+  "plan": {
+    "devices": 20,
+    "alerts": 20,
+    "radius_m": 500,
+    "periods_s": [
+      600,
+      60
+    ],
+    "deadline_s": 5,
+    "reserve_s": 0.5,
+    "fixed_windows_s": [
+      0,
+      1,
+      2,
+      3,
+      4.5
+    ],
+    "eligibility_weights": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "weighted_max_window_s": 10,
+    "priority": false,
+    "seed": 5,
+    "tuning": [
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810
+    ],
+    "validation": [
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830,
+      831,
+      832,
+      833,
+      834,
+      835,
+      836,
+      837,
+      838,
+      839,
+      840
+    ],
+    "selection": "Highest tuning mean deadline delivery; ties: smaller window/weight",
+    "inference": "Paired bootstrap of whole-run differences; exploratory, two traffic loads",
+    "common_random_numbers": "Same seed/run and initial application draws; MAC random calls may diverge",
+    "scope": "One topology, synthetic alert burst, no real inference, no guarantee or proven novelty"
+  },
+  "interpretation": "No superiority claim unless supported; tuning and validation are disjoint"
+}

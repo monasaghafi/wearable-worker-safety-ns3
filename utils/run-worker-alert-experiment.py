@@ -38,6 +38,7 @@ VARIANTS = {
     "full": ("slack", True, True, True),
     "no-deadline": ("slack", False, True, True),
     "no-jitter": ("slack", True, True, False),
+    "weighted": ("slack", True, True, True),
 }
 
 
@@ -48,6 +49,8 @@ def make_parser():
     parser.add_argument("--window", type=float, required=True, help="Maximum spread in seconds")
     parser.add_argument("--deadline", type=float, required=True, help="Receipt deadline in seconds")
     parser.add_argument("--reserve", type=float, default=0.0, help="Tunable delivery budget, seconds")
+    parser.add_argument("--eligibility-weight", type=float, default=1.0,
+                        help="For weighted variant: application share of MAC wait in [0,1]")
     parser.add_argument("--devices", type=int, default=20)
     parser.add_argument("--alerts", type=int, default=20)
     parser.add_argument("--period", type=int, default=600)
@@ -71,6 +74,10 @@ def build_command(args, root=ROOT):
     for field in ("window", "deadline", "reserve", "radius", "duration", "normal_block_budget"):
         if not math.isfinite(getattr(args, field)):
             raise ValueError(f"{field} must be finite")
+    if not math.isfinite(args.eligibility_weight) or not 0 <= args.eligibility_weight <= 1:
+        raise ValueError("eligibility-weight must be in [0,1]")
+    if args.variant != "weighted" and args.eligibility_weight != 1:
+        raise ValueError("Custom eligibility-weight requires --variant weighted")
     if args.window < 0 or args.reserve < 0 or args.deadline <= 0:
         raise ValueError("window/reserve must be non-negative and deadline must be positive")
     if args.normal_block_budget < 0:
@@ -100,6 +107,7 @@ def build_command(args, root=ROOT):
         "deadlineAware": deadline_aware,
         "eligibilityAware": eligibility_aware,
         "jitterEnabled": jitter,
+        "eligibilityWeight": args.eligibility_weight,
         "emergencyPriority": args.priority,
         "normalBudgetGuard": args.budget_guard,
         "normalBlockBudget": args.normal_block_budget,

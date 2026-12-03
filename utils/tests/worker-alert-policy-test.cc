@@ -63,6 +63,24 @@ main()
         invalid = true;
     }
     assert(invalid);
+    // Endpoints recover the previous policies, while feasibility uses the full
+    // legal wait even when the application submits before that wait expires.
+    for (double wait : {0.0, 1.0, 7.0})
+    {
+        auto noWait = SelectWorkerAlertOffset(10, 5, 0.5, wait, 0.4, true, false, true);
+        auto zero = SelectWorkerAlertOffset(10, 5, 0.5, wait, 0.4, true, true, true, 0);
+        auto oldFull = SelectWorkerAlertOffset(10, 5, 0.5, wait, 0.4, true, true, true);
+        auto one = SelectWorkerAlertOffset(10, 5, 0.5, wait, 0.4, true, true, true, 1);
+        assert(zero.offset == noWait.offset && one.offset == oldFull.offset);
+        assert(zero.deadlineInfeasible == (wait + 0.5 > 5));
+    }
+    for (double weight : {-0.1, 1.1, std::numeric_limits<double>::quiet_NaN()})
+    {
+        bool rejected = false;
+        try { SelectWorkerAlertOffset(10, 5, 0.5, 1, 0.5, true, true, true, weight); }
+        catch (const std::invalid_argument&) { rejected = true; }
+        assert(rejected);
+    }
     std::cout << "PASS: component switches, infeasible deadlines, invalid input, " << checks
               << " scheduling boundary combinations\n";
 }
