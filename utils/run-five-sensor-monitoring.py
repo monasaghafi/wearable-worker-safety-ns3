@@ -189,10 +189,13 @@ def analyze(path):
         end_previous=end
     rows=sorted(records.values(),key=lambda r:(r['worker'],r['sequence']))
     received=[r for r in rows if r['monitor_rx'] is not None];delays=sorted(r['total_seconds'] for r in received)
+    deadline = float(config['deadline'])
+    modeled_reports = [r for r in received if r['window_ready']]
+    modeled_reports_on_time = sum(r['total_seconds'] <= deadline for r in modeled_reports)
     input_ages = [r['window_newest_age_at_edge_start'] for r in rows
                   if r['window_newest_age_at_edge_start'] is not None]
     gw=sum(r['gateway_rx'] is not None for r in rows);tx=sum(r['first_tx'] is not None for r in rows)
-    ontime=sum(t<=float(config['deadline']) for t in delays)
+    ontime=sum(t<=deadline for t in delays)
     for key,expected in [('generated',n),('transmissions',tx),('gatewayReceived',gw),('monitorReceived',len(received)),('onTime',ontime)]:
         if int(summary[key])!=expected:raise ValueError('Summary mismatch: '+key)
     freshness=[]
@@ -207,6 +210,10 @@ def analyze(path):
     metrics=dict(generated=n,transmitted_unique=tx,not_transmitted=n-tx,gateway_received=gw,
                  monitor_received=len(received),monitor_delivery_percent=100*len(received)/n,
                  on_time_monitor_received=ontime,deadline_delivery_percent=100*ontime/n,
+                 monitor_received_without_ready_window=len(received) - len(modeled_reports),
+                 monitor_received_after_modeled_processing=len(modeled_reports),
+                 on_time_monitor_received_after_modeled_processing=modeled_reports_on_time,
+                 modeled_report_deadline_delivery_percent_of_generated=100 * modeled_reports_on_time / n,
                  inference_timing_jobs=len(jobs),window_size=window,
                  window_policy='sequence_slots' if aligned else 'last_received',
                  window_ready_percent_of_generated=100 * sum(r['window_ready'] for r in rows) / n,

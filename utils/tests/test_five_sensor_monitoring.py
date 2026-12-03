@@ -58,12 +58,17 @@ class FiveSensorTests(unittest.TestCase):
         self.assertFalse(rows[2]['window_ready'])
         self.assertEqual(metrics['inference_timing_jobs'], 0)
         self.assertEqual(metrics['monitor_received'], 2)
+        self.assertEqual(metrics['monitor_received_after_modeled_processing'], 0)
+        self.assertEqual(metrics['monitor_received_without_ready_window'], 2)
 
     def test_all_fields_match_at_gateway(self):
         _,metrics,rows=analyze(log_text())
         self.assertEqual(metrics['payload_matches_verified'],3)
         self.assertEqual(metrics['application_payload_bytes'],22)
         self.assertEqual(metrics['inference_timing_jobs'],2)
+        self.assertEqual(metrics['monitor_received_after_modeled_processing'], 2)
+        self.assertEqual(metrics['on_time_monitor_received_after_modeled_processing'], 2)
+        self.assertAlmostEqual(metrics['modeled_report_deadline_delivery_percent_of_generated'], 200 / 3)
         self.assertEqual(rows[0]['sent_coPpm'],25.3)
         self.assertEqual(rows[0]['received_coPpm'],25.3)
 
