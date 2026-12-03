@@ -3,7 +3,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <cstdint>
 #include <stdexcept>
 
 namespace ns3
@@ -21,7 +20,8 @@ enum class NormalAdmission
 
 /**
  * Local ordinary-traffic admission with independent priority and budget controls.
- * No future emergency time is used. Rejected ordinary attempts are skipped, not queued.
+ * When priority is enabled, ordinary attempts are blocked until the latest local alert deadline.
+ * Rejected ordinary attempts are skipped, not queued.
  * A recovery limit bounds a modeled one-send sub-band cost, not delivery probability.
  */
 class WorkerTrafficGuard
@@ -54,17 +54,12 @@ class WorkerTrafficGuard
         {
             throw std::invalid_argument("Invalid emergency timing");
         }
-        ++m_pending;
-        m_holdUntil = std::max(m_holdUntil, now + deadline);
-    }
-
-    /** Record a first MAC transmission; this does not assume server receipt. */
-    void NoteEmergencyTransmission()
-    {
-        if (m_pending > 0)
+        const double expiresAt = now + deadline;
+        if (!std::isfinite(expiresAt))
         {
-            --m_pending;
+            throw std::invalid_argument("Invalid emergency expiration");
         }
+        m_holdUntil = std::max(m_holdUntil, expiresAt);
     }
 
     /**
@@ -77,7 +72,7 @@ class WorkerTrafficGuard
      */
     NormalAdmission Decide(double now, bool ready, bool valid, double recovery) const
     {
-        if (m_priority && (m_pending > 0 || now < m_holdUntil))
+        if (m_priority && now < m_holdUntil)
         {
             return NormalAdmission::EMERGENCY_PRIORITY;
         }
@@ -101,8 +96,7 @@ class WorkerTrafficGuard
     bool m_priority;        //!< Hold ordinary traffic during a locally known emergency.
     bool m_budget;          //!< Apply the one-send sub-band recovery cap.
     double m_recoveryLimit; //!< Configured cap; it is not a guaranteed network delay.
-    uint32_t m_pending{0};  //!< Alerts not yet observed at their first MAC transmission.
-    double m_holdUntil{0};  //!< End of the most recently generated emergency window.
+    double m_holdUntil{0};  //!< Latest deadline among locally generated alerts.
 };
 
 /**

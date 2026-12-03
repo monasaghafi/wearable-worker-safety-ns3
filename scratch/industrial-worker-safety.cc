@@ -53,17 +53,6 @@ LogPeriodicGenerated(uint32_t worker, Ptr<const Packet> packet)
               << ",messageType=PERIODIC" << std::endl;
 }
 
-/** Record only locally observed first transmissions, without assuming delivery. */
-static void
-NoteGuardEmergencyTransmission(std::shared_ptr<WorkerTrafficGuard> guard, Ptr<const Packet> packet)
-{
-    WorkerAlertTag tag;
-    if (packet->PeekPacketTag(tag))
-    {
-        guard->NoteEmergencyTransmission();
-    }
-}
-
 /** Admit an ordinary attempt or record its explicit rejection; alerts bypass the gate. */
 static bool
 AdmitWorkerTransmission(std::shared_ptr<WorkerTrafficGuard> guard,
@@ -321,7 +310,7 @@ main(int argc, char* argv[])
                  eligibilityAware);
     cmd.AddValue("jitterEnabled", "Enable jitter in the slack policy", jitterEnabled);
     cmd.AddValue("emergencyPriority",
-                 "Hold local ordinary traffic after alert generation",
+                 "Hold local ordinary traffic until the generated alert's deadline",
                  emergencyPriority);
     cmd.AddValue("normalBudgetGuard",
                  "Gate ordinary sends by modeled sub-band recovery",
@@ -672,9 +661,6 @@ for (auto gateway = gateways.Begin();
                                                             PeekPointer(mac),
                                                             i,
                                                             normalBudgetGuard));
-            mac->TraceConnectWithoutContext(
-                "SentNewPacket",
-                MakeBoundCallback(&NoteGuardEmergencyTransmission, guard));
         }
     }
 

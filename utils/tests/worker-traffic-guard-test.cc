@@ -13,13 +13,14 @@ main()
     assert(priority.Decide(1199, true, true, 100) == NormalAdmission::ALLOW);
     priority.BeginEmergency(1200, 5);
     assert(priority.Decide(1200, true, true, 0) == NormalAdmission::EMERGENCY_PRIORITY);
-    priority.NoteEmergencyTransmission();
     assert(priority.Decide(1204.999, true, true, 0) == NormalAdmission::EMERGENCY_PRIORITY);
+    // Admission resumes at the deadline even if the alert never transmits.
     assert(priority.Decide(1205, true, true, 0) == NormalAdmission::ALLOW);
     priority.BeginEmergency(1300, 5);
+    priority.BeginEmergency(1303, 5);
+    priority.BeginEmergency(1304, 1);
     assert(priority.Decide(1306, true, true, 0) == NormalAdmission::EMERGENCY_PRIORITY);
-    priority.NoteEmergencyTransmission();
-    assert(priority.Decide(1306, true, true, 0) == NormalAdmission::ALLOW);
+    assert(priority.Decide(1308, true, true, 0) == NormalAdmission::ALLOW);
 
     WorkerTrafficGuard budget(false, true, 5);
     assert(budget.Decide(0, true, true, 5) == NormalAdmission::ALLOW);
@@ -38,7 +39,6 @@ main()
     WorkerTrafficGuard both(true, true, 5);
     both.BeginEmergency(1200, 5);
     assert(both.Decide(1201, true, true, 7) == NormalAdmission::EMERGENCY_PRIORITY);
-    both.NoteEmergencyTransmission();
     assert(both.Decide(1205, true, true, 7) == NormalAdmission::BAND_RECOVERY_LIMIT);
     bool invalid = false;
     try

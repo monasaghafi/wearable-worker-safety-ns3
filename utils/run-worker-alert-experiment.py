@@ -53,7 +53,8 @@ def make_parser():
     parser.add_argument("--radius", type=float, default=500.0)
     parser.add_argument("--duration", type=float, default=1800.0)
     parser.add_argument("--realistic-channel", action="store_true")
-    parser.add_argument("--priority", action="store_true", help="Hold local ordinary traffic after alert generation")
+    parser.add_argument("--priority", action="store_true",
+                        help="Hold local ordinary traffic until the generated alert's deadline")
     parser.add_argument("--budget-guard", action="store_true", help="Gate ordinary sends by modeled band recovery")
     parser.add_argument("--normal-block-budget", type=float, default=5.0,
                         help="Maximum allowed ordinary airtime/duty-cycle interval, seconds")
