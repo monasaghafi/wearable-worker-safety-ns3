@@ -19,6 +19,7 @@ from worker_alert_analysis import analyze_trial, summarize_normal_traffic
 
 
 ROOT = Path(__file__).resolve().parents[1]
+ALERT_GENERATION_SECONDS = 1200
 COMPILED_SOURCES = [
     "scratch/industrial-worker-safety.cc",
     "scratch/worker-alert-policy.h",
@@ -74,8 +75,10 @@ def build_command(args, root=ROOT):
         raise ValueError("window/reserve must be non-negative and deadline must be positive")
     if args.normal_block_budget < 0:
         raise ValueError("normal-block-budget must be non-negative")
-    if args.radius <= 0 or args.duration <= 1200:
-        raise ValueError("radius must be positive and duration must exceed the alert event at 1200 s")
+    if args.radius <= 0:
+        raise ValueError("radius must be positive")
+    if args.duration <= ALERT_GENERATION_SECONDS + max(args.deadline, args.window):
+        raise ValueError("duration must extend beyond both the alert deadline and the submission window")
     if args.devices <= 0 or not 1 <= args.alerts <= args.devices or args.period <= 0:
         raise ValueError("Require devices >= alerts >= 1 and a positive traffic period")
     if not 1 <= args.seed <= 2**32 - 1 or not 1 <= args.run_index <= 2**64 - 1:
@@ -112,11 +115,12 @@ def summarize_deadline(metrics, alerts, deadline):
     """Include losses in the denominator and accept receipt exactly at the deadline."""
     result = dict(metrics)
     result["deadline_seconds"] = deadline
-    on_time = sum(
-        alert["outcome"] == "received" and alert["total_delay"] <= deadline
-        for alert in alerts
-    )
+    received_delays = [alert["total_delay"] for alert in alerts if alert["outcome"] == "received"]
+    on_time = sum(delay <= deadline for delay in received_delays)
     result["on_time_received"] = on_time
+    result["late_received"] = len(received_delays) - on_time
+    result["transmitted_without_receipt"] = sum(alert["outcome"] == "no_server_receipt" for alert in alerts)
+    result["never_transmitted"] = sum(alert["outcome"] == "not_transmitted" for alert in alerts)
     result["deadline_delivery_percent"] = 100 * on_time / len(alerts) if alerts else 0.0
     return result
 

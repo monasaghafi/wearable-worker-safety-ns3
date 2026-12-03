@@ -87,7 +87,19 @@ class SingleTrialTests(unittest.TestCase):
         ]
         result = single_trial.summarize_deadline({}, alerts, 2.0)
         self.assertEqual(result["on_time_received"], 2)
+        self.assertEqual(result["late_received"], 1)
+        self.assertEqual(result["transmitted_without_receipt"], 1)
+        self.assertEqual(result["never_transmitted"], 0)
         self.assertEqual(result["deadline_delivery_percent"], 50.0)
+
+    def test_trial_must_observe_the_entire_deadline_and_submission_window(self):
+        self.args.duration = 1204.5
+        with self.assertRaisesRegex(ValueError, "submission window"):
+            single_trial.build_command(self.args, self.root)
+        self.args.window = 0
+        self.args.duration = 1202
+        with self.assertRaisesRegex(ValueError, "alert deadline"):
+            single_trial.build_command(self.args, self.root)
 
     def test_existing_output_is_preserved(self):
         output = self.root / self.args.output
