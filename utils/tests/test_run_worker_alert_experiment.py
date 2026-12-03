@@ -186,6 +186,19 @@ class SingleTrialTests(unittest.TestCase):
         self.assertFalse(settings["emergencyPriority"])
         self.assertTrue(settings["normalBudgetGuard"])
 
+    def test_weighted_policy_is_explicit_and_bounded(self):
+        self.args.eligibility_weight = 0.5
+        with self.assertRaises(ValueError):
+            single_trial.build_command(self.args, self.root)
+        self.args.variant = "weighted"
+        _, settings = single_trial.build_command(self.args, self.root)
+        self.assertEqual(settings["eligibilityWeight"], 0.5)
+        self.assertTrue(settings["eligibilityAware"])
+        for value in [-1, 1.1, float("nan")]:
+            self.args.eligibility_weight = value
+            with self.assertRaises(ValueError):
+                single_trial.build_command(self.args, self.root)
+
     def test_normal_rejections_are_not_silently_counted_as_unsent(self):
         from worker_alert_analysis import summarize_normal_traffic
         log = self.root / "normal.log"

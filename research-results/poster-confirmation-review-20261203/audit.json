@@ -1,0 +1,21 @@
+{
+  "paired_4_5_minus_5_s_ddr5_percentage_points": {
+    "mean": 1.0,
+    "ci_low": -0.3337772767903382,
+    "ci_high": 2.333777276790338
+  },
+  "no_jitter": {
+    "generated": 600,
+    "received": 30,
+    "interference": 220,
+    "no_receiver": 350
+  },
+  "verified_confirmation_logs": 210,
+  "binary_sha256": "6beb0a4a5245eec05235093774d9cab9b857177cb7519f56b53803121d9a0e24",
+  "source_sha256": {
+    "scratch/industrial-worker-safety.cc": "37a90ef3a2b2fa515ee820b8074ae3a0a0e3fa0e0bfda7859ae3d2a8129550fa",
+    "scratch/worker-alert-tag.h": "afd296fdf731e9780cc4b2ebde436ef94dfc897114b5cb622a95577dab2a50d3",
+    "src/lorawan/model/end-device-lorawan-mac.cc": "cdd83093766eb07dbaa9660528507d569aea9afecf7bcb8b7de1bcefc7b6e358",
+    "utils/study-worker-windows.py": "c1beb166bc77951dee7f2af1d3f17c4924a8606b3ecf8481f8a1c4002c8b3e5a"
+  }
+}

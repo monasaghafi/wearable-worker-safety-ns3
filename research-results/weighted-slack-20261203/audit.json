@@ -1,0 +1,38 @@
+{
+  "manifests_verified": 380,
+  "consistent_sources": true,
+  "consistent_lorawan_libraries": true,
+  "all_log_hashes_verified": true,
+  "diagnostics": [
+    {
+      "period": 600,
+      "validation_alerts": 600,
+      "positive_initial_mac_wait": 10,
+      "estimated_infeasible": 2,
+      "mean_added_submission_seconds_affected": 1.809273653500054,
+      "baseline_ontime_full_not": 0,
+      "full_ontime_baseline_not": 2,
+      "full_minus_fixed_pp": 0.3333333333333333,
+      "exploratory_95_percent_bootstrap_pp": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "period": 60,
+      "validation_alerts": 600,
+      "positive_initial_mac_wait": 79,
+      "estimated_infeasible": 35,
+      "mean_added_submission_seconds_affected": 1.859211548088619,
+      "baseline_ontime_full_not": 11,
+      "full_ontime_baseline_not": 3,
+      "full_minus_fixed_pp": -1.3333333333333333,
+      "exploratory_95_percent_bootstrap_pp": [
+        -2.5,
+        -0.16666666666666666
+      ]
+    }
+  ],
+  "causal_limit": "Descriptive comparisons; MAC random histories can diverge. No proven causal collision mechanism.",
+  "endpoint_limit": "Weight zero recovers deadline-only offsets and equals fixed 4.5 in this configured setting; zero paired differences are not universal equivalence."
+}
