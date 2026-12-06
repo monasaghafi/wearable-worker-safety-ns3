@@ -1,0 +1,127 @@
+{
+  "tuned_fixed_window": 2,
+  "validation_runs": 30,
+  "means": {
+    "tuned_fixed": {
+      "ddr2": 80.66666666666667,
+      "pdr": 84.0,
+      "ordinary_delivery": 99.88888888888889
+    },
+    "deadline_only": {
+      "ddr2": 78.83333333333333,
+      "pdr": 80.0,
+      "ordinary_delivery": 99.88888888888889
+    },
+    "full_mac_wait": {
+      "ddr2": 78.83333333333333,
+      "pdr": 80.0,
+      "ordinary_delivery": 99.88888888888889
+    }
+  },
+  "contrasts": {
+    "deadline_only_minus_tuned_fixed": {
+      "ddr2": {
+        "n": 30,
+        "difference_pp": -1.8333333333333333,
+        "exploratory_ci95_pp": [
+          -4.0,
+          0.3333333333333333
+        ]
+      },
+      "pdr": {
+        "n": 30,
+        "difference_pp": -4.0,
+        "exploratory_ci95_pp": [
+          -5.666666666666667,
+          -2.5
+        ]
+      },
+      "ordinary_delivery": {
+        "n": 30,
+        "difference_pp": 0.0,
+        "exploratory_ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "full_mac_wait_minus_tuned_fixed": {
+      "ddr2": {
+        "n": 30,
+        "difference_pp": -1.8333333333333333,
+        "exploratory_ci95_pp": [
+          -4.0,
+          0.3333333333333333
+        ]
+      },
+      "pdr": {
+        "n": 30,
+        "difference_pp": -4.0,
+        "exploratory_ci95_pp": [
+          -5.666666666666667,
+          -2.5
+        ]
+      },
+      "ordinary_delivery": {
+        "n": 30,
+        "difference_pp": 0.0,
+        "exploratory_ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "full_mac_wait_minus_deadline_only": {
+      "ddr2": {
+        "n": 30,
+        "difference_pp": 0.0,
+        "exploratory_ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "pdr": {
+        "n": 30,
+        "difference_pp": 0.0,
+        "exploratory_ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "ordinary_delivery": {
+        "n": 30,
+        "difference_pp": 0.0,
+        "exploratory_ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "fingerprints": {
+    "source_sha256": {
+      "scratch/industrial-worker-safety.cc": "928c911283594e03b5444abefa5bfb0dd823a4b145e9566fc371d71ad8785f15",
+      "scratch/worker-alert-policy.h": "a5b5c0cf7038cbac0669b34556ab271675d1081d6a8c47762d0670b919076e49",
+      "scratch/worker-alert-tag.h": "afd296fdf731e9780cc4b2ebde436ef94dfc897114b5cb622a95577dab2a50d3",
+      "scratch/worker-traffic-guard.h": "212ed31d5cb04efbccf72c0acb267e2295fe18459a351df98bc57ceeb17518d4",
+      "src/lorawan/model/end-device-lorawan-mac.cc": "a76de13510205a4012f3f90795a92f6ca0b380c1f7e05f1f88bb2401e6c5ff1e",
+      "src/lorawan/model/end-device-lorawan-mac.h": "970345c945330516d03308523496c4e5d63bbbd35174bea21058ee553857ab71",
+      "src/lorawan/model/logical-lora-channel-helper.cc": "2a490d55eaaedeed05641e8de1045e5f6a9a841690d4b60da05f61df8d4ec58e",
+      "src/lorawan/model/logical-lora-channel-helper.h": "07ac2485bfc46ac47bb486dcb431e37dc44e8c4d97e18a81f019c44f1210b921",
+      "src/lorawan/model/periodic-sender.cc": "65de9b7fb8653d1c885c425cb815159fc6de812ebb0bc65abf02bac94146ed78",
+      "src/lorawan/model/periodic-sender.h": "8daa1bc21fbb898e3ab7c3ba451d288c8b6542489c9c71da74560ae72c59cf88",
+      "utils/worker_alert_analysis.py": "2938ef55188c74f3d93f42d9970dfb4c68defe78964552ab1635ee4f3c94a84e",
+      "utils/run-worker-alert-experiment.py": "0def1e162a2ab35f974f4782fe8da17079f5659674e5f3f85603fa8c121e0653"
+    },
+    "binary_sha256": "c10f97e72d137f3877b12d3a723637bdb4f368f39126b0a0c5aa15ec7dc27df4",
+    "lorawan_libraries_sha256": {
+      "build/lib/libns3.48-lorawan-default.dylib": "d82d97d24fc26e6d54916dde3104e38a48b9cd1169f86ae509592654f1008af1",
+      "build/lib/libns3.48-lorawan-test-default.dylib": "23292914e476f049367b3d9d15a67252780a860f75d1f0cc3a86b0a3e9155c14"
+    }
+  },
+  "study_sha256": {
+    "study-two-second-alerts.py": "1a136a1224ae935b995b4c9e8e23f5e7c98903e09d42bc899411e9cb99cf6022",
+    "study-alert-robustness.py": "eea354809f9f0ca6d68b5058ad3709540a94ff2754c0bf1eadc3e4fdfb4f46fb",
+    "study-weighted-alerts.py": "7409a9506a5efb1d191ea6c93324f15110c3b3a7bf4ce2359a61ee62a9d1292f"
+  }
+}
