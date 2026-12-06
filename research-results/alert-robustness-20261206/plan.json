@@ -1,0 +1,109 @@
+{
+  "scenarios": {
+    "base": [
+      20,
+      20,
+      5,
+      false
+    ],
+    "devices40": [
+      40,
+      20,
+      5,
+      false
+    ],
+    "devices80": [
+      80,
+      20,
+      5,
+      false
+    ],
+    "alerts10": [
+      40,
+      10,
+      5,
+      false
+    ],
+    "alerts40": [
+      40,
+      40,
+      5,
+      false
+    ],
+    "deadline2": [
+      20,
+      20,
+      2,
+      false
+    ],
+    "deadline10": [
+      20,
+      20,
+      10,
+      false
+    ],
+    "shadow_buildings": [
+      20,
+      20,
+      5,
+      true
+    ]
+  },
+  "policies": {
+    "no_spread": [
+      "fixed",
+      0,
+      1
+    ],
+    "tuned_fixed": [
+      "fixed",
+      4.5,
+      1
+    ],
+    "tuned_weighted": [
+      "weighted",
+      10,
+      0
+    ],
+    "full_mac_wait": [
+      "weighted",
+      10,
+      1
+    ]
+  },
+  "seed": 8,
+  "indices": [
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206,
+    1207,
+    1208,
+    1209,
+    1210
+  ],
+  "period": 600,
+  "radius": 500,
+  "reserve": 0.5,
+  "pairing": "Same run indices. Random streams can diverge across policies and scenarios.",
+  "channel": "Log distance versus log distance plus correlated shadowing and building loss.",
+  "source_sha256": {
+    "scratch/industrial-worker-safety.cc": "928c911283594e03b5444abefa5bfb0dd823a4b145e9566fc371d71ad8785f15",
+    "scratch/worker-alert-policy.h": "a5b5c0cf7038cbac0669b34556ab271675d1081d6a8c47762d0670b919076e49",
+    "scratch/worker-alert-tag.h": "afd296fdf731e9780cc4b2ebde436ef94dfc897114b5cb622a95577dab2a50d3",
+    "scratch/worker-traffic-guard.h": "212ed31d5cb04efbccf72c0acb267e2295fe18459a351df98bc57ceeb17518d4",
+    "src/lorawan/model/end-device-lorawan-mac.cc": "a76de13510205a4012f3f90795a92f6ca0b380c1f7e05f1f88bb2401e6c5ff1e",
+    "src/lorawan/model/end-device-lorawan-mac.h": "970345c945330516d03308523496c4e5d63bbbd35174bea21058ee553857ab71",
+    "src/lorawan/model/logical-lora-channel-helper.cc": "2a490d55eaaedeed05641e8de1045e5f6a9a841690d4b60da05f61df8d4ec58e",
+    "src/lorawan/model/logical-lora-channel-helper.h": "07ac2485bfc46ac47bb486dcb431e37dc44e8c4d97e18a81f019c44f1210b921",
+    "src/lorawan/model/periodic-sender.cc": "65de9b7fb8653d1c885c425cb815159fc6de812ebb0bc65abf02bac94146ed78",
+    "src/lorawan/model/periodic-sender.h": "8daa1bc21fbb898e3ab7c3ba451d288c8b6542489c9c71da74560ae72c59cf88",
+    "utils/worker_alert_analysis.py": "2938ef55188c74f3d93f42d9970dfb4c68defe78964552ab1635ee4f3c94a84e",
+    "utils/run-worker-alert-experiment.py": "0def1e162a2ab35f974f4782fe8da17079f5659674e5f3f85603fa8c121e0653",
+    "utils/study-alert-robustness.py": "eea354809f9f0ca6d68b5058ad3709540a94ff2754c0bf1eadc3e4fdfb4f46fb",
+    "utils/study-weighted-alerts.py": "7409a9506a5efb1d191ea6c93324f15110c3b3a7bf4ce2359a61ee62a9d1292f"
+  },
+  "binary_sha256": "c10f97e72d137f3877b12d3a723637bdb4f368f39126b0a0c5aa15ec7dc27df4"
+}

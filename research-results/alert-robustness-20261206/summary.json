@@ -1,0 +1,3154 @@
+{
+  "means": [
+    {
+      "scenario": "base",
+      "policy": "no_spread",
+      "runs": 10,
+      "pdr": 7.5,
+      "ddr2": 6.0,
+      "ddr5": 6.5,
+      "ddr10": 7.5,
+      "operating_ddr": 6.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "base",
+      "policy": "tuned_fixed",
+      "runs": 10,
+      "pdr": 91.0,
+      "ddr2": 38.5,
+      "ddr5": 89.5,
+      "ddr10": 91.0,
+      "operating_ddr": 89.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "base",
+      "policy": "tuned_weighted",
+      "runs": 10,
+      "pdr": 91.0,
+      "ddr2": 38.5,
+      "ddr5": 89.5,
+      "ddr10": 91.0,
+      "operating_ddr": 89.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "base",
+      "policy": "full_mac_wait",
+      "runs": 10,
+      "pdr": 91.0,
+      "ddr2": 38.5,
+      "ddr5": 89.5,
+      "ddr10": 91.0,
+      "operating_ddr": 89.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "devices40",
+      "policy": "no_spread",
+      "runs": 10,
+      "pdr": 7.0,
+      "ddr2": 6.0,
+      "ddr5": 6.5,
+      "ddr10": 7.0,
+      "operating_ddr": 6.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "devices40",
+      "policy": "tuned_fixed",
+      "runs": 10,
+      "pdr": 93.0,
+      "ddr2": 37.0,
+      "ddr5": 91.5,
+      "ddr10": 93.0,
+      "operating_ddr": 91.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "devices40",
+      "policy": "tuned_weighted",
+      "runs": 10,
+      "pdr": 93.0,
+      "ddr2": 37.0,
+      "ddr5": 91.5,
+      "ddr10": 93.0,
+      "operating_ddr": 91.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "devices40",
+      "policy": "full_mac_wait",
+      "runs": 10,
+      "pdr": 93.0,
+      "ddr2": 37.0,
+      "ddr5": 91.5,
+      "ddr10": 93.0,
+      "operating_ddr": 91.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "devices80",
+      "policy": "no_spread",
+      "runs": 10,
+      "pdr": 9.0,
+      "ddr2": 7.0,
+      "ddr5": 9.0,
+      "ddr10": 9.0,
+      "operating_ddr": 9.0,
+      "ordinary_delivery": 99.79166666666667
+    },
+    {
+      "scenario": "devices80",
+      "policy": "tuned_fixed",
+      "runs": 10,
+      "pdr": 91.5,
+      "ddr2": 37.0,
+      "ddr5": 91.5,
+      "ddr10": 91.5,
+      "operating_ddr": 91.5,
+      "ordinary_delivery": 99.75
+    },
+    {
+      "scenario": "devices80",
+      "policy": "tuned_weighted",
+      "runs": 10,
+      "pdr": 91.5,
+      "ddr2": 37.0,
+      "ddr5": 91.5,
+      "ddr10": 91.5,
+      "operating_ddr": 91.5,
+      "ordinary_delivery": 99.75
+    },
+    {
+      "scenario": "devices80",
+      "policy": "full_mac_wait",
+      "runs": 10,
+      "pdr": 92.5,
+      "ddr2": 37.0,
+      "ddr5": 92.5,
+      "ddr10": 92.5,
+      "operating_ddr": 92.5,
+      "ordinary_delivery": 99.75
+    },
+    {
+      "scenario": "alerts10",
+      "policy": "no_spread",
+      "runs": 10,
+      "pdr": 14.0,
+      "ddr2": 14.0,
+      "ddr5": 14.0,
+      "ddr10": 14.0,
+      "operating_ddr": 14.0,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "alerts10",
+      "policy": "tuned_fixed",
+      "runs": 10,
+      "pdr": 96.0,
+      "ddr2": 35.0,
+      "ddr5": 96.0,
+      "ddr10": 96.0,
+      "operating_ddr": 96.0,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "alerts10",
+      "policy": "tuned_weighted",
+      "runs": 10,
+      "pdr": 96.0,
+      "ddr2": 35.0,
+      "ddr5": 96.0,
+      "ddr10": 96.0,
+      "operating_ddr": 96.0,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "alerts10",
+      "policy": "full_mac_wait",
+      "runs": 10,
+      "pdr": 96.0,
+      "ddr2": 35.0,
+      "ddr5": 96.0,
+      "ddr10": 96.0,
+      "operating_ddr": 96.0,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "alerts40",
+      "policy": "no_spread",
+      "runs": 10,
+      "pdr": 4.25,
+      "ddr2": 2.75,
+      "ddr5": 3.5,
+      "ddr10": 4.25,
+      "operating_ddr": 3.5,
+      "ordinary_delivery": 99.91666666666667
+    },
+    {
+      "scenario": "alerts40",
+      "policy": "tuned_fixed",
+      "runs": 10,
+      "pdr": 81.75,
+      "ddr2": 34.5,
+      "ddr5": 80.25,
+      "ddr10": 81.75,
+      "operating_ddr": 80.25,
+      "ordinary_delivery": 99.83333333333333
+    },
+    {
+      "scenario": "alerts40",
+      "policy": "tuned_weighted",
+      "runs": 10,
+      "pdr": 81.75,
+      "ddr2": 34.5,
+      "ddr5": 80.25,
+      "ddr10": 81.75,
+      "operating_ddr": 80.25,
+      "ordinary_delivery": 99.83333333333333
+    },
+    {
+      "scenario": "alerts40",
+      "policy": "full_mac_wait",
+      "runs": 10,
+      "pdr": 81.5,
+      "ddr2": 34.5,
+      "ddr5": 80.0,
+      "ddr10": 81.5,
+      "operating_ddr": 80.0,
+      "ordinary_delivery": 99.83333333333333
+    },
+    {
+      "scenario": "deadline2",
+      "policy": "no_spread",
+      "runs": 10,
+      "pdr": 7.5,
+      "ddr2": 6.0,
+      "ddr5": 6.5,
+      "ddr10": 7.5,
+      "operating_ddr": 6.0,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "deadline2",
+      "policy": "tuned_fixed",
+      "runs": 10,
+      "pdr": 91.0,
+      "ddr2": 38.5,
+      "ddr5": 89.5,
+      "ddr10": 91.0,
+      "operating_ddr": 38.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "deadline2",
+      "policy": "tuned_weighted",
+      "runs": 10,
+      "pdr": 75.5,
+      "ddr2": 73.5,
+      "ddr5": 74.0,
+      "ddr10": 75.5,
+      "operating_ddr": 73.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "deadline2",
+      "policy": "full_mac_wait",
+      "runs": 10,
+      "pdr": 75.5,
+      "ddr2": 73.5,
+      "ddr5": 74.0,
+      "ddr10": 75.5,
+      "operating_ddr": 73.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "deadline10",
+      "policy": "no_spread",
+      "runs": 10,
+      "pdr": 7.5,
+      "ddr2": 6.0,
+      "ddr5": 6.5,
+      "ddr10": 7.5,
+      "operating_ddr": 7.5,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "deadline10",
+      "policy": "tuned_fixed",
+      "runs": 10,
+      "pdr": 91.0,
+      "ddr2": 38.5,
+      "ddr5": 89.5,
+      "ddr10": 91.0,
+      "operating_ddr": 91.0,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "deadline10",
+      "policy": "tuned_weighted",
+      "runs": 10,
+      "pdr": 93.5,
+      "ddr2": 19.5,
+      "ddr5": 50.5,
+      "ddr10": 93.0,
+      "operating_ddr": 93.0,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "deadline10",
+      "policy": "full_mac_wait",
+      "runs": 10,
+      "pdr": 94.5,
+      "ddr2": 19.5,
+      "ddr5": 50.5,
+      "ddr10": 94.0,
+      "operating_ddr": 94.0,
+      "ordinary_delivery": 100.0
+    },
+    {
+      "scenario": "shadow_buildings",
+      "policy": "no_spread",
+      "runs": 10,
+      "pdr": 5.5,
+      "ddr2": 4.0,
+      "ddr5": 4.0,
+      "ddr10": 5.0,
+      "operating_ddr": 4.0,
+      "ordinary_delivery": 99.16666666666667
+    },
+    {
+      "scenario": "shadow_buildings",
+      "policy": "tuned_fixed",
+      "runs": 10,
+      "pdr": 94.0,
+      "ddr2": 40.0,
+      "ddr5": 92.0,
+      "ddr10": 93.5,
+      "operating_ddr": 92.0,
+      "ordinary_delivery": 99.0
+    },
+    {
+      "scenario": "shadow_buildings",
+      "policy": "tuned_weighted",
+      "runs": 10,
+      "pdr": 94.0,
+      "ddr2": 40.0,
+      "ddr5": 92.0,
+      "ddr10": 93.5,
+      "operating_ddr": 92.0,
+      "ordinary_delivery": 99.0
+    },
+    {
+      "scenario": "shadow_buildings",
+      "policy": "full_mac_wait",
+      "runs": 10,
+      "pdr": 94.0,
+      "ddr2": 40.0,
+      "ddr5": 92.0,
+      "ddr10": 93.5,
+      "operating_ddr": 92.0,
+      "ordinary_delivery": 99.0
+    }
+  ],
+  "contrasts": [
+    {
+      "scenario": "base",
+      "candidate": "no_spread",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -83.5,
+          "exploratory_ci95_pp": [
+            -87.5,
+            -79.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -32.5,
+          "exploratory_ci95_pp": [
+            -37.5,
+            -27.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -83.0,
+          "exploratory_ci95_pp": [
+            -87.0,
+            -78.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -83.5,
+          "exploratory_ci95_pp": [
+            -87.5,
+            -79.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -83.0,
+          "exploratory_ci95_pp": [
+            -87.0,
+            -78.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "base",
+      "candidate": "tuned_weighted",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "base",
+      "candidate": "full_mac_wait",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "devices40",
+      "candidate": "no_spread",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -86.0,
+          "exploratory_ci95_pp": [
+            -91.0,
+            -81.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -31.0,
+          "exploratory_ci95_pp": [
+            -41.0,
+            -21.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -85.0,
+          "exploratory_ci95_pp": [
+            -90.0,
+            -80.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -86.0,
+          "exploratory_ci95_pp": [
+            -91.0,
+            -81.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -85.0,
+          "exploratory_ci95_pp": [
+            -90.0,
+            -80.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "devices40",
+      "candidate": "tuned_weighted",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "devices40",
+      "candidate": "full_mac_wait",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "devices80",
+      "candidate": "no_spread",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -82.5,
+          "exploratory_ci95_pp": [
+            -90.0,
+            -73.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -30.0,
+          "exploratory_ci95_pp": [
+            -38.0,
+            -21.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -82.5,
+          "exploratory_ci95_pp": [
+            -90.0,
+            -73.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -82.5,
+          "exploratory_ci95_pp": [
+            -90.0,
+            -73.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -82.5,
+          "exploratory_ci95_pp": [
+            -90.0,
+            -73.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.04166666666666714,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.12500000000000142
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "devices80",
+      "candidate": "tuned_weighted",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "devices80",
+      "candidate": "full_mac_wait",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 1.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            3.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 1.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            3.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 1.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            3.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 1.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            3.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "alerts10",
+      "candidate": "no_spread",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -82.0,
+          "exploratory_ci95_pp": [
+            -90.0,
+            -73.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -21.0,
+          "exploratory_ci95_pp": [
+            -37.0,
+            -7.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -82.0,
+          "exploratory_ci95_pp": [
+            -90.0,
+            -73.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -82.0,
+          "exploratory_ci95_pp": [
+            -90.0,
+            -73.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -82.0,
+          "exploratory_ci95_pp": [
+            -90.0,
+            -73.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "alerts10",
+      "candidate": "tuned_weighted",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "alerts10",
+      "candidate": "full_mac_wait",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "alerts40",
+      "candidate": "no_spread",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -77.5,
+          "exploratory_ci95_pp": [
+            -82.0,
+            -73.25
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -31.75,
+          "exploratory_ci95_pp": [
+            -36.5,
+            -27.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -76.75,
+          "exploratory_ci95_pp": [
+            -81.5,
+            -72.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -77.5,
+          "exploratory_ci95_pp": [
+            -82.0,
+            -73.25
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -76.75,
+          "exploratory_ci95_pp": [
+            -81.5,
+            -72.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.08333333333333286,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.24999999999999858
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "alerts40",
+      "candidate": "tuned_weighted",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "alerts40",
+      "candidate": "full_mac_wait",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -0.25,
+          "exploratory_ci95_pp": [
+            -0.75,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -0.25,
+          "exploratory_ci95_pp": [
+            -0.75,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -0.25,
+          "exploratory_ci95_pp": [
+            -0.75,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -0.25,
+          "exploratory_ci95_pp": [
+            -0.75,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "deadline2",
+      "candidate": "no_spread",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -83.5,
+          "exploratory_ci95_pp": [
+            -87.5,
+            -79.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -32.5,
+          "exploratory_ci95_pp": [
+            -37.5,
+            -27.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -83.0,
+          "exploratory_ci95_pp": [
+            -87.0,
+            -78.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -83.5,
+          "exploratory_ci95_pp": [
+            -87.5,
+            -79.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -32.5,
+          "exploratory_ci95_pp": [
+            -37.5,
+            -27.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "deadline2",
+      "candidate": "tuned_weighted",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 35.0,
+          "exploratory_ci95_pp": [
+            26.0,
+            44.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 35.0,
+          "exploratory_ci95_pp": [
+            26.0,
+            44.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "deadline2",
+      "candidate": "full_mac_wait",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 35.0,
+          "exploratory_ci95_pp": [
+            26.0,
+            44.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 35.0,
+          "exploratory_ci95_pp": [
+            26.0,
+            44.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "deadline10",
+      "candidate": "no_spread",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -83.5,
+          "exploratory_ci95_pp": [
+            -87.5,
+            -79.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -32.5,
+          "exploratory_ci95_pp": [
+            -37.5,
+            -27.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -83.0,
+          "exploratory_ci95_pp": [
+            -87.0,
+            -78.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -83.5,
+          "exploratory_ci95_pp": [
+            -87.5,
+            -79.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -83.5,
+          "exploratory_ci95_pp": [
+            -87.5,
+            -79.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "deadline10",
+      "candidate": "tuned_weighted",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -3.5,
+            7.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -19.0,
+          "exploratory_ci95_pp": [
+            -25.0,
+            -13.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -39.0,
+          "exploratory_ci95_pp": [
+            -46.5,
+            -32.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -4.0,
+            6.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -4.0,
+            6.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "deadline10",
+      "candidate": "full_mac_wait",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 3.5,
+          "exploratory_ci95_pp": [
+            -0.5,
+            7.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -19.0,
+          "exploratory_ci95_pp": [
+            -25.0,
+            -13.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -39.0,
+          "exploratory_ci95_pp": [
+            -46.5,
+            -32.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -1.0,
+            6.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -1.0,
+            6.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "shadow_buildings",
+      "candidate": "no_spread",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -88.5,
+          "exploratory_ci95_pp": [
+            -92.5,
+            -83.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -36.0,
+          "exploratory_ci95_pp": [
+            -46.0,
+            -26.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -88.0,
+          "exploratory_ci95_pp": [
+            -92.0,
+            -83.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -88.5,
+          "exploratory_ci95_pp": [
+            -92.5,
+            -83.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -88.0,
+          "exploratory_ci95_pp": [
+            -92.0,
+            -83.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.16666666666666713,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.5000000000000014
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "shadow_buildings",
+      "candidate": "tuned_weighted",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "shadow_buildings",
+      "candidate": "full_mac_wait",
+      "reference": "tuned_fixed",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "no_spread",
+      "scenario": "devices40",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -0.5,
+          "exploratory_ci95_pp": [
+            -2.5,
+            1.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            -1.5,
+            1.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -0.5,
+          "exploratory_ci95_pp": [
+            -2.5,
+            1.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            -1.5,
+            1.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_fixed",
+      "scenario": "devices40",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.5,
+            8.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -1.5,
+          "exploratory_ci95_pp": [
+            -10.0,
+            7.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.0,
+            7.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.5,
+            8.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.0,
+            7.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_weighted",
+      "scenario": "devices40",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.5,
+            8.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -1.5,
+          "exploratory_ci95_pp": [
+            -10.0,
+            7.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.0,
+            7.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.5,
+            8.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.0,
+            7.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "full_mac_wait",
+      "scenario": "devices40",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.5,
+            8.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -1.5,
+          "exploratory_ci95_pp": [
+            -10.0,
+            7.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.0,
+            7.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.5,
+            8.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -3.0,
+            7.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "no_spread",
+      "scenario": "devices80",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 1.5,
+          "exploratory_ci95_pp": [
+            -0.5,
+            4.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 1.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            2.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            0.5,
+            4.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 1.5,
+          "exploratory_ci95_pp": [
+            -0.5,
+            4.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            0.5,
+            4.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -0.20833333333333287,
+          "exploratory_ci95_pp": [
+            -0.41666666666666574,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_fixed",
+      "scenario": "devices80",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.5,
+          "exploratory_ci95_pp": [
+            -6.0,
+            6.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -1.5,
+          "exploratory_ci95_pp": [
+            -9.5,
+            6.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -5.0,
+            9.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.5,
+          "exploratory_ci95_pp": [
+            -6.0,
+            6.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -5.0,
+            9.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -0.25,
+          "exploratory_ci95_pp": [
+            -0.45833333333333287,
+            -0.04166666666666714
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_weighted",
+      "scenario": "devices80",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.5,
+          "exploratory_ci95_pp": [
+            -6.0,
+            6.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -1.5,
+          "exploratory_ci95_pp": [
+            -9.5,
+            6.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -5.0,
+            9.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.5,
+          "exploratory_ci95_pp": [
+            -6.0,
+            6.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -5.0,
+            9.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -0.25,
+          "exploratory_ci95_pp": [
+            -0.45833333333333287,
+            -0.04166666666666714
+          ]
+        }
+      }
+    },
+    {
+      "policy": "full_mac_wait",
+      "scenario": "devices80",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 1.5,
+          "exploratory_ci95_pp": [
+            -4.0,
+            7.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -1.5,
+          "exploratory_ci95_pp": [
+            -9.5,
+            6.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -3.5,
+            9.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 1.5,
+          "exploratory_ci95_pp": [
+            -4.0,
+            7.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -3.5,
+            9.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -0.25,
+          "exploratory_ci95_pp": [
+            -0.45833333333333287,
+            -0.04166666666666714
+          ]
+        }
+      }
+    },
+    {
+      "policy": "no_spread",
+      "scenario": "alerts10",
+      "reference": "devices40",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 7.0,
+          "exploratory_ci95_pp": [
+            2.5,
+            11.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 8.0,
+          "exploratory_ci95_pp": [
+            3.5,
+            12.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 7.5,
+          "exploratory_ci95_pp": [
+            3.5,
+            11.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 7.0,
+          "exploratory_ci95_pp": [
+            2.5,
+            11.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 7.5,
+          "exploratory_ci95_pp": [
+            3.5,
+            11.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_fixed",
+      "scenario": "alerts10",
+      "reference": "devices40",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -1.0,
+            8.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -2.0,
+          "exploratory_ci95_pp": [
+            -11.5,
+            7.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 4.5,
+          "exploratory_ci95_pp": [
+            0.5,
+            9.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -1.0,
+            8.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 4.5,
+          "exploratory_ci95_pp": [
+            0.5,
+            9.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_weighted",
+      "scenario": "alerts10",
+      "reference": "devices40",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -1.0,
+            8.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -2.0,
+          "exploratory_ci95_pp": [
+            -11.5,
+            7.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 4.5,
+          "exploratory_ci95_pp": [
+            0.5,
+            9.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -1.0,
+            8.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 4.5,
+          "exploratory_ci95_pp": [
+            0.5,
+            9.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "full_mac_wait",
+      "scenario": "alerts10",
+      "reference": "devices40",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -1.0,
+            8.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -2.0,
+          "exploratory_ci95_pp": [
+            -11.5,
+            7.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 4.5,
+          "exploratory_ci95_pp": [
+            0.5,
+            9.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -1.0,
+            8.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 4.5,
+          "exploratory_ci95_pp": [
+            0.5,
+            9.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "no_spread",
+      "scenario": "alerts40",
+      "reference": "devices40",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -2.75,
+          "exploratory_ci95_pp": [
+            -4.75,
+            -1.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -3.25,
+          "exploratory_ci95_pp": [
+            -5.25,
+            -1.25
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -3.0,
+          "exploratory_ci95_pp": [
+            -5.0,
+            -1.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -2.75,
+          "exploratory_ci95_pp": [
+            -4.75,
+            -1.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -3.0,
+          "exploratory_ci95_pp": [
+            -5.0,
+            -1.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -0.08333333333333286,
+          "exploratory_ci95_pp": [
+            -0.24999999999999858,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_fixed",
+      "scenario": "alerts40",
+      "reference": "devices40",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -11.25,
+          "exploratory_ci95_pp": [
+            -15.0,
+            -7.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -2.5,
+          "exploratory_ci95_pp": [
+            -8.75,
+            3.75
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -11.25,
+          "exploratory_ci95_pp": [
+            -15.25,
+            -6.75
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -11.25,
+          "exploratory_ci95_pp": [
+            -15.0,
+            -7.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -11.25,
+          "exploratory_ci95_pp": [
+            -15.25,
+            -6.75
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -0.1666666666666657,
+          "exploratory_ci95_pp": [
+            -0.4166666666666643,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_weighted",
+      "scenario": "alerts40",
+      "reference": "devices40",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -11.25,
+          "exploratory_ci95_pp": [
+            -15.0,
+            -7.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -2.5,
+          "exploratory_ci95_pp": [
+            -8.75,
+            3.75
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -11.25,
+          "exploratory_ci95_pp": [
+            -15.25,
+            -6.75
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -11.25,
+          "exploratory_ci95_pp": [
+            -15.0,
+            -7.0
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -11.25,
+          "exploratory_ci95_pp": [
+            -15.25,
+            -6.75
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -0.1666666666666657,
+          "exploratory_ci95_pp": [
+            -0.4166666666666643,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "full_mac_wait",
+      "scenario": "alerts40",
+      "reference": "devices40",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -11.5,
+          "exploratory_ci95_pp": [
+            -15.25,
+            -7.25
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -2.5,
+          "exploratory_ci95_pp": [
+            -8.75,
+            3.75
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -11.5,
+          "exploratory_ci95_pp": [
+            -15.5,
+            -7.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -11.5,
+          "exploratory_ci95_pp": [
+            -15.25,
+            -7.25
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -11.5,
+          "exploratory_ci95_pp": [
+            -15.5,
+            -7.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -0.1666666666666657,
+          "exploratory_ci95_pp": [
+            -0.4166666666666643,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "no_spread",
+      "scenario": "deadline2",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_fixed",
+      "scenario": "deadline2",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_weighted",
+      "scenario": "deadline2",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 35.0,
+          "exploratory_ci95_pp": [
+            26.0,
+            44.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "full_mac_wait",
+      "scenario": "deadline2",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 35.0,
+          "exploratory_ci95_pp": [
+            26.0,
+            44.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -15.5,
+          "exploratory_ci95_pp": [
+            -21.0,
+            -9.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "no_spread",
+      "scenario": "deadline10",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_fixed",
+      "scenario": "deadline10",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_weighted",
+      "scenario": "deadline10",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -3.5,
+            7.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -19.0,
+          "exploratory_ci95_pp": [
+            -25.0,
+            -13.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -39.0,
+          "exploratory_ci95_pp": [
+            -46.5,
+            -32.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 2.0,
+          "exploratory_ci95_pp": [
+            -4.0,
+            6.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "full_mac_wait",
+      "scenario": "deadline10",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 3.5,
+          "exploratory_ci95_pp": [
+            -0.5,
+            7.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -19.0,
+          "exploratory_ci95_pp": [
+            -25.0,
+            -13.0
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -39.0,
+          "exploratory_ci95_pp": [
+            -46.5,
+            -32.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -1.0,
+            6.5
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": 0.0,
+          "exploratory_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "no_spread",
+      "scenario": "shadow_buildings",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": -2.0,
+          "exploratory_ci95_pp": [
+            -6.0,
+            2.0
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": -2.0,
+          "exploratory_ci95_pp": [
+            -6.0,
+            2.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": -2.5,
+          "exploratory_ci95_pp": [
+            -6.5,
+            2.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": -2.5,
+          "exploratory_ci95_pp": [
+            -6.5,
+            1.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": -2.5,
+          "exploratory_ci95_pp": [
+            -6.5,
+            2.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -0.8333333333333343,
+          "exploratory_ci95_pp": [
+            -1.8333333333333357,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_fixed",
+      "scenario": "shadow_buildings",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -2.5,
+            8.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 1.5,
+          "exploratory_ci95_pp": [
+            -6.5,
+            9.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -2.0,
+            7.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -2.5,
+            7.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -2.0,
+            7.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -1.0000000000000013,
+          "exploratory_ci95_pp": [
+            -2.0000000000000013,
+            -0.16666666666666713
+          ]
+        }
+      }
+    },
+    {
+      "policy": "tuned_weighted",
+      "scenario": "shadow_buildings",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -2.5,
+            8.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 1.5,
+          "exploratory_ci95_pp": [
+            -6.5,
+            9.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -2.0,
+            7.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -2.5,
+            7.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -2.0,
+            7.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -1.0000000000000013,
+          "exploratory_ci95_pp": [
+            -2.0000000000000013,
+            -0.16666666666666713
+          ]
+        }
+      }
+    },
+    {
+      "policy": "full_mac_wait",
+      "scenario": "shadow_buildings",
+      "reference": "base",
+      "effects": {
+        "pdr": {
+          "n": 10,
+          "difference_pp": 3.0,
+          "exploratory_ci95_pp": [
+            -2.5,
+            8.5
+          ]
+        },
+        "ddr2": {
+          "n": 10,
+          "difference_pp": 1.5,
+          "exploratory_ci95_pp": [
+            -6.5,
+            9.5
+          ]
+        },
+        "ddr5": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -2.0,
+            7.0
+          ]
+        },
+        "ddr10": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -2.5,
+            7.5
+          ]
+        },
+        "operating_ddr": {
+          "n": 10,
+          "difference_pp": 2.5,
+          "exploratory_ci95_pp": [
+            -2.0,
+            7.0
+          ]
+        },
+        "ordinary_delivery": {
+          "n": 10,
+          "difference_pp": -1.0000000000000013,
+          "exploratory_ci95_pp": [
+            -2.0000000000000013,
+            -0.16666666666666713
+          ]
+        }
+      }
+    }
+  ]
+}
