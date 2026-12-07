@@ -8,7 +8,13 @@
 
 **Emergency network policy.** In a separate scenario, worker devices generate simultaneous synthetic emergency alerts. A randomized application send window spreads submissions before the Class A MAC. The proposed deadline-aware policy bounds this window by the remaining delivery budget and can account for the local MAC eligibility estimate. Optional local priority suppresses ordinary uplink attempts until the alert deadline, and an independent admission guard screens ordinary attempts by estimated sub-band recovery cost. MAC timing checks still apply. The reported historical experiment isolates fixed jitter and measures first network-server receipt of emergency alerts.
 
-**Results.** In 210 held-out ns-3.48 runs, a 4.5 s fixed window delivered 549 of 600 generated alerts within 5 s (91.5%, 95% CI 88.5–94.5%). A 30 s window delivered 594 of 600 by run end (99.0%), with 100 of 600 within 5 s (16.7%). The run-paired difference in 5 s delivery between 4.5 s and 5 s was 1.0 percentage point (95% CI −0.33 to 2.33). The deadline changes which window is preferable in this simulated configuration.
+**Results.** In 210 held-out ns-3.48 runs, a 4.5 s fixed window delivered 549 of 600 generated alerts within 5 s (91.5%, 95% CI 88.5–94.5%). A 30 s window delivered 594 of 600 by run end (99.0%), with 100 of 600 within 5 s (16.7%). The run-paired difference in 5 s delivery between 4.5 s and 5 s was 1.0 percentage point (95% CI −0.33 to 2.33).
+
+**Deadline and burst size.** With windows tuned per deadline, delivery was 79.0%, 92.8% and 95.7% for deadlines of 2, 5 and 10 s. The rule `W = D − 0.5 s` did not beat tuning. With 40 devices, doubling the burst from 20 to 40 alerts lowered 5 s delivery from 91.2% to 82.2%.
+
+**Sensitivity at W = 4.5 s.** Delivery within 5 s stayed between 90.0% and 92.0% with 50 or 100 devices, building and shadowing losses, or a 1 km radius. It fell to 78.4% with 50 alerts and to 70.3% with 60 s routine traffic.
+
+**Position relative to prior work.** Earlier work coordinates transmissions through downlink control packets [3], time slots [4] or scheduled event response [7]. This study measures uncoordinated random spreading, which needs no downlink. Its best observed delivery still misses about one alert in twelve, so it does not meet a safety-critical reliability target such as the 0.1% loss used in [3].
 
 ## Architecture and policy details
 
@@ -92,6 +98,12 @@ python3 utils/run-five-sensor-monitoring.py --devices 20 --samples 60 --period 1
 
 ## References
 
-1. M. Saghafi Binabaj, S. A. Farjadi, and S. Ershadinasab, “LoRa-Enabled Edge-IoT with Attentional Bi-LSTM for Predictive Gas, Environmental, and Health Monitoring,” Ninth International Conference on Internet of Things and Applications (IoT), 2025.
-2. LoRa Alliance, [LoRaWAN L2 Specification, TS001-1.0.4](https://resources.lora-alliance.org/getting-started-with-lorawan/ts001-1-0-4-specification).
-3. ns-3 project, [ns-3.48 release notes](https://gitlab.com/nsnam/ns-3-dev/-/blob/ns-3.48/RELEASE_NOTES.md).
+1. M. Saghafi Binabaj, S. A. Farjadi, and S. Ershadi-Nasab, “LoRa-Enabled Edge-IoT with Attentional Bi-LSTM for Predictive Gas, Environmental, and Health Monitoring,” Ninth International Conference on Internet of Things and Applications (IoT), 2025. [DOI](https://doi.org/10.1109/IoT69654.2025.11297644)
+2. F. Wu, T. Wu, and M. R. Yuce, “An Internet-of-Things (IoT) Network System for Connected Safety and Health Monitoring Applications,” Sensors 19(1), 21, 2019. [DOI](https://doi.org/10.3390/s19010021)
+3. D. Tamang, A. Pozzebon, L. Parri, A. Fort, and A. Abrardo, “Designing a Reliable and Low-Latency LoRaWAN Solution for Environmental Monitoring in Factories at Major Accident Risk,” Sensors 22(6), 2372, 2022. [DOI](https://doi.org/10.3390/s22062372)
+4. D. Zorbas, K. Abdelfadeel, P. Kotzanikolaou, and D. Pesch, “TS-LoRa: Time-slotted LoRaWAN for the Industrial Internet of Things,” Computer Communications 153, 1–10, 2020. [DOI](https://doi.org/10.1016/j.comcom.2020.01.056)
+5. R. D. Yates and S. K. Kaul, “The Age of Information: Real-Time Status Updating by Multiple Sources,” IEEE Transactions on Information Theory 65(3), 1807–1827, 2019. [DOI](https://doi.org/10.1109/TIT.2018.2871079)
+6. D. Magrin, M. Centenaro, and L. Vangelista, “Performance Evaluation of LoRa Networks in a Smart City Scenario,” IEEE ICC, 2017. [DOI](https://doi.org/10.1109/ICC.2017.7996384) Module: https://github.com/signetlabdei/lorawan
+7. V. Asteriou, K. Kantelis, G. A. Beletsioti, A. Valkanis, P. Nicopolitidis, and G. Papadimitriou, “Adaptive Spatial Scheduling for Event Traffic in LoRaWAN Networks,” Sensors 24(7), 2222, 2024. [DOI](https://doi.org/10.3390/s24072222)
+8. LoRa Alliance, [LoRaWAN L2 Specification, TS001-1.0.4](https://resources.lora-alliance.org/getting-started-with-lorawan/ts001-1-0-4-specification).
+9. ns-3 project, [ns-3.48 release notes](https://gitlab.com/nsnam/ns-3-dev/-/blob/ns-3.48/RELEASE_NOTES.md).

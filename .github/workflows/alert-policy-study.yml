@@ -1,14 +1,6 @@
 name: Paired emergency alert study
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/wss-alert-study]
-    paths:
-      - .github/workflows/alert-policy-study.yml
-      - utils/compare-alert-policies.py
-      - utils/run-worker-alert-experiment.py
-      - scratch/**
-      - lorawan/**
 
 permissions:
   contents: read

@@ -1,0 +1,135 @@
+{
+  "deadline": [
+    {
+      "deadline_s": 2,
+      "fixed_window": 4.5,
+      "tuned_window": 2.0,
+      "rule_window": 1.5,
+      "fixed": 43.166666666666664,
+      "tuned": 79.0,
+      "rule": 76.66666666666667,
+      "rule_minus_tuned": {
+        "difference_pp": -2.3333333333333335,
+        "ci95_pp": [
+          -4.5,
+          -0.16666666666666666
+        ]
+      },
+      "tuning_check_best_window": 2.0,
+      "tuning_check_best_ddr": 79.0,
+      "tuning_check_reported_window_ddr": 79.0
+    },
+    {
+      "deadline_s": 5,
+      "fixed_window": 4.5,
+      "tuned_window": 4.5,
+      "rule_window": 4.5,
+      "fixed": 92.83333333333333,
+      "tuned": 92.83333333333333,
+      "rule": 92.83333333333333,
+      "rule_minus_tuned": {
+        "difference_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "tuning_check_best_window": 4.5,
+      "tuning_check_best_ddr": 90.66666666666667,
+      "tuning_check_reported_window_ddr": 90.66666666666667
+    },
+    {
+      "deadline_s": 10,
+      "fixed_window": 4.5,
+      "tuned_window": 9.5,
+      "rule_window": 9.5,
+      "fixed": 93.16666666666667,
+      "tuned": 95.66666666666667,
+      "rule": 95.66666666666667,
+      "rule_minus_tuned": {
+        "difference_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "tuning_check_best_window": 9.5,
+      "tuning_check_best_ddr": 95.5,
+      "tuning_check_reported_window_ddr": 95.5
+    }
+  ],
+  "burst": {
+    "alerts20": {
+      "ddr5": 91.16666666666667,
+      "ci95": [
+        88.5,
+        93.83333333333333
+      ]
+    },
+    "alerts40": {
+      "ddr5": 82.16666666666667,
+      "ci95": [
+        79.66666666666667,
+        84.41666666666667
+      ]
+    },
+    "alerts40_minus_alerts20": {
+      "difference_pp": -9.0,
+      "ci95_pp": [
+        -11.75,
+        -6.333333333333333
+      ]
+    }
+  },
+  "sensitivity": {
+    "devices50": {
+      "ddr5": 90.0,
+      "ci95": [
+        87.5,
+        92.75
+      ],
+      "pdr": 91.25
+    },
+    "devices100": {
+      "ddr5": 91.25,
+      "ci95": [
+        88.0,
+        94.25
+      ],
+      "pdr": 91.75
+    },
+    "alerts50": {
+      "ddr5": 78.4,
+      "ci95": [
+        74.8,
+        82.1
+      ],
+      "pdr": 79.1
+    },
+    "traffic60": {
+      "ddr5": 70.25,
+      "ci95": [
+        65.5,
+        74.75
+      ],
+      "pdr": 76.25
+    },
+    "shadow_buildings": {
+      "ddr5": 92.0,
+      "ci95": [
+        89.0,
+        95.0
+      ],
+      "pdr": 93.0
+    },
+    "radius1000": {
+      "ddr5": 91.25,
+      "ci95": [
+        85.75,
+        95.5
+      ],
+      "pdr": 91.75
+    }
+  },
+  "intervals": "95% percentile bootstrap over whole runs; exploratory, pointwise."
+}
