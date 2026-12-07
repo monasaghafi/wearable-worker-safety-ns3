@@ -37,6 +37,7 @@ PYTHONPATH=utils python3 -m unittest discover -s utils/tests -p 'test_*.py'
 | --- | --- | --- |
 | Window comparison and loss causes | `utils/study-worker-windows.py`, `utils/export-alert-poster-results.py` | `research-results/poster-confirmation-review-20261203` (aggregates) |
 | Deadline matching, burst size, sensitivity | `utils/study-deadline-burst.py` | `research-results/poster-deadline-burst-20261207` |
+| Per-worker sensor windows at the gateway | `utils/study-sensor-windows.py` | `research-results/sensor-windows-20261207` |
 
 The archived source hashes of the first study refer to the code at the time of that run. Rerunning its 210 confirmation trials with the current sources gave the same counts (checked 7 December 2026).
 
